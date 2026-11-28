@@ -68,7 +68,7 @@ export const SPECIES: Species[] = [
     danger: "harmless",
     tip: "Do not ride or touch. Approach from the side and let them control the encounter.",
     about:
-      "Graze on seagrass and sleep under ledges. Hawaiʻi and the Caribbean are classic turtle highways.",
+      "Graze on seagrass and sleep under ledges. Hawaii and the Caribbean are classic turtle highways.",
     handSign: {
       name: "Turtle swim",
       howTo: "Stack your hands, thumbs out as flippers, and paddle them in a slow swimming motion.",

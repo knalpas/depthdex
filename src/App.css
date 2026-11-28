@@ -685,8 +685,8 @@ main {
   color: rgba(232, 247, 244, 0.78);
 }
 
-.hand-sign[data-motion="fin"] .hs-fin {
-  transform-origin: bottom center;
+.hand-sign[data-motion="fin"] .hs-fin-blade {
+  transform-origin: 0px 18px;
   animation: fin-bob 2.2s ease-in-out infinite;
 }
 
@@ -695,18 +695,34 @@ main {
   animation: swim-bob 2.4s ease-in-out infinite;
 }
 
-.hand-sign[data-motion="wave"] .hs-wave {
+.hand-sign[data-motion="swim"] .hs-flipper-l,
+.hand-sign[data-motion="swim"] .hs-flipper-r {
+  transform-origin: center;
+  animation: flipper 2.4s ease-in-out infinite;
+}
+
+.hand-sign[data-motion="swim"] .hs-flipper-r {
+  animation-delay: -1.2s;
+}
+
+.hand-sign[data-motion="wave"] .hs-wing-l,
+.hand-sign[data-motion="wave"] .hs-wing-r {
   transform-origin: left center;
   animation: wing-wave 2.6s ease-in-out infinite;
 }
 
+.hand-sign[data-motion="wave"] .hs-wing-r {
+  transform-origin: right center;
+  animation-delay: -1.3s;
+}
+
 .hand-sign[data-motion="snap"] .hs-claws {
-  transform-origin: bottom center;
+  transform-origin: center bottom;
   animation: claw-snap 1.4s ease-in-out infinite;
 }
 
 .hand-sign[data-motion="wiggle"] .hs-tentacles {
-  transform-origin: top center;
+  transform-origin: center top;
   animation: tentacle 1.8s ease-in-out infinite;
 }
 
@@ -895,10 +911,10 @@ main {
 @keyframes fin-bob {
   0%,
   100% {
-    transform: rotate(-4deg);
+    transform: rotate(-6deg);
   }
   50% {
-    transform: rotate(4deg);
+    transform: rotate(6deg);
   }
 }
 
@@ -909,6 +925,16 @@ main {
   }
   50% {
     transform: translateX(6px) rotate(3deg);
+  }
+}
+
+@keyframes flipper {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
   }
 }
 
