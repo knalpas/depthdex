@@ -19,17 +19,6 @@ export interface DiveArea {
   cover: string;
 }
 
-/** Where on the body the sign is made, used by the placement diagram. */
-export type SignPlace =
-  | "top-of-head"
-  | "forehead"
-  | "temples"
-  | "mouth"
-  | "chest"
-  | "in-front"
-  | "forearm"
-  | "arms-wide";
-
 /**
  * How widely the sign is recognised. Fish signals are not standardised by
  * any training agency, so the guide is explicit about which are near-universal.
@@ -39,7 +28,8 @@ export type SignConsensus = "universal" | "common" | "regional";
 export interface HandSign {
   name: string;
   hand: string;
-  place: SignPlace;
+  /** Illustration file in public/signs/ */
+  art: string;
   placeLabel: string;
   move: string;
   consensus: SignConsensus;

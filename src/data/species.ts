@@ -18,7 +18,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Shark",
       hand: "Flat hand, fingers together, held upright like a blade.",
-      place: "top-of-head",
+      art: "shark",
       placeLabel: "On top of your head, or flat against your forehead",
       move: "Hold still, then point to the shark.",
       consensus: "universal",
@@ -39,7 +39,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Hammerhead",
       hand: "Two fists.",
-      place: "temples",
+      art: "hammerhead",
       placeLabel: "Against both temples, either side of your head",
       move: "Hold them there. Some divers tap the temples twice.",
       consensus: "universal",
@@ -60,7 +60,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Whale shark",
       hand: "Make the shark fin, then open both arms.",
-      place: "arms-wide",
+      art: "whale-shark",
       placeLabel: "Shark fin on the head, then arms stretched wide",
       move: "Fin first, then spread the arms to show size.",
       consensus: "common",
@@ -82,7 +82,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Manta",
       hand: "Both hands flat, palms down.",
-      place: "in-front",
+      art: "manta",
       placeLabel: "Arms out to the sides or in front of the chest",
       move: "Flap slowly and gracefully, like wings.",
       consensus: "universal",
@@ -104,7 +104,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Ray",
       hand: "One hand flat, palm down.",
-      place: "in-front",
+      art: "ray",
       placeLabel: "In front of your body, at chest height",
       move: "Ripple the hand forward like a wing in flight.",
       consensus: "universal",
@@ -126,7 +126,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Ray",
       hand: "One hand flat, palm down.",
-      place: "in-front",
+      art: "ray",
       placeLabel: "Low in front of you, near the sand",
       move: "Ripple the hand like a ray, then point down.",
       consensus: "universal",
@@ -147,7 +147,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Turtle",
       hand: "One flat hand on top of the other, both palms down.",
-      place: "in-front",
+      art: "turtle",
       placeLabel: "In front of your chest",
       move: "Circle both thumbs, like flippers paddling.",
       consensus: "universal",
@@ -168,7 +168,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Turtle",
       hand: "One flat hand on top of the other, both palms down.",
-      place: "in-front",
+      art: "turtle",
       placeLabel: "In front of your chest",
       move: "Circle both thumbs, like flippers paddling.",
       consensus: "universal",
@@ -189,7 +189,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Dolphin",
       hand: "Flat hand held on edge, thumb up.",
-      place: "in-front",
+      art: "dolphin",
       placeLabel: "In front of your chest",
       move: "Move it forward in up-and-down arcs, like a dolphin surfacing.",
       consensus: "common",
@@ -210,8 +210,8 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Sea lion",
       hand: "Both hands flat, like flippers.",
-      place: "chest",
-      placeLabel: "Against your chest",
+      art: "sea-lion",
+      placeLabel: "In front of your chest",
       move: "Clap or flap the hands together, like a seal.",
       consensus: "regional",
       variant: "Some guides make whiskers with the fingers under the nose.",
@@ -232,7 +232,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Octopus",
       hand: "Hand held palm down, fingers hanging loose.",
-      place: "in-front",
+      art: "octopus",
       placeLabel: "In front of your chest",
       move: "Wiggle the dangling fingers like tentacles.",
       consensus: "universal",
@@ -254,7 +254,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Cuttlefish / squid",
       hand: "Hand flat, fingers pointing forward.",
-      place: "in-front",
+      art: "cuttlefish",
       placeLabel: "In front of your chest",
       move: "Wiggle the fingertips forward, like arms in front of the body.",
       consensus: "common",
@@ -275,8 +275,8 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Lionfish",
       hand: "Both hands open, fingers spread wide.",
-      place: "chest",
-      placeLabel: "In front of your chest or along the forearms",
+      art: "lionfish",
+      placeLabel: "Held up in front of your chest",
       move: "Fan the fingers out slowly, like spiny fins.",
       consensus: "common",
     },
@@ -296,7 +296,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Scorpionfish",
       hand: "Index finger crooked, like a scorpion's tail.",
-      place: "forearm",
+      art: "scorpionfish",
       placeLabel: "Resting on the back of your other hand",
       move: "Hold still, then point at the spot.",
       consensus: "common",
@@ -318,8 +318,8 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Pufferfish",
       hand: "Both hands cupped into a ball.",
-      place: "in-front",
-      placeLabel: "In front of your face",
+      art: "pufferfish",
+      placeLabel: "In front of your chest",
       move: "Push the hands apart as if a balloon is swelling. Puff your cheeks if your mask allows.",
       consensus: "universal",
     },
@@ -339,7 +339,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Triggerfish",
       hand: "Fist with the index finger crooked, like a trigger finger.",
-      place: "in-front",
+      art: "triggerfish",
       placeLabel: "In front of your chest",
       move: "Pull the index finger like squeezing a trigger.",
       consensus: "common",
@@ -359,9 +359,9 @@ const ENTRIES: Entry[] = [
     tip: "Look under overhangs and in caves. Big groupers often hover there and let you approach slowly.",
     handSign: {
       name: "Grouper",
-      hand: "Thumb and index finger of one hand.",
-      place: "mouth",
-      placeLabel: "At both corners of your mouth",
+      hand: "Thumbs and index fingers of both hands.",
+      art: "grouper",
+      placeLabel: "At both corners of your mouth, either side of the regulator",
       move: "Pull the corners down into a sulky frown.",
       consensus: "common",
     },
@@ -380,9 +380,9 @@ const ENTRIES: Entry[] = [
     tip: "Usually indifferent to divers. Leave shiny jewellery off when spearfishing is nearby.",
     handSign: {
       name: "Barracuda",
-      hand: "Flat hand on edge.",
-      place: "forearm",
-      placeLabel: "Along the inside of the other forearm",
+      hand: "Flat hand, fingers together.",
+      art: "barracuda",
+      placeLabel: "In front of your chest",
       move: "Chop it quickly straight forward, like a long, fast body.",
       consensus: "common",
       variant: "Some divers bare their teeth and chomp the fingers instead.",
@@ -402,9 +402,9 @@ const ENTRIES: Entry[] = [
     tip: "Keep your hands out of holes and never feed a moray. Bites are usually caused by feeding or reaching in.",
     handSign: {
       name: "Moray eel",
-      hand: "Fingers together over the thumb, like a beak.",
-      place: "in-front",
-      placeLabel: "Poking out from the crook of your other arm",
+      hand: "Fingers together on top, thumb below, like an open jaw.",
+      art: "moray",
+      placeLabel: "In front of your chest",
       move: "Open and close the hand like a gaping mouth.",
       consensus: "universal",
     },
@@ -424,7 +424,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Clownfish",
       hand: "Open hand, fingers spread.",
-      place: "temples",
+      art: "clownfish",
       placeLabel: "Beside your head, thumb on the temple",
       move: "Wiggle the fingers, like a fish darting in and out of an anemone.",
       consensus: "regional",
@@ -446,7 +446,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Napoleon wrasse",
       hand: "Cupped hand or loose fist.",
-      place: "forehead",
+      art: "napoleon",
       placeLabel: "On your forehead",
       move: "Hold it there to show the hump.",
       consensus: "common",
@@ -467,7 +467,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Frogfish",
       hand: "Fist, with the index finger raised and bent.",
-      place: "in-front",
+      art: "frogfish",
       placeLabel: "In front of your chest",
       move: "Flick the finger like a fishing lure.",
       consensus: "common",
@@ -488,7 +488,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "School of fish",
       hand: "Both hands, fingers spread.",
-      place: "in-front",
+      art: "school",
       placeLabel: "In front of your body",
       move: "Flutter all the fingers, as if a crowd is moving together.",
       consensus: "regional",
@@ -509,7 +509,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Seahorse",
       hand: "Index finger curled into a hook.",
-      place: "in-front",
+      art: "seahorse",
       placeLabel: "Held upright in front of you",
       move: "Bob it gently up and down, like a seahorse swimming upright.",
       consensus: "universal",
@@ -530,7 +530,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Lobster",
       hand: "Index and middle fingers extended, bent slightly.",
-      place: "forehead",
+      art: "lobster",
       placeLabel: "Raised in front of your forehead",
       move: "Wave the fingers like long antennae.",
       consensus: "common",
@@ -552,7 +552,7 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Nudibranch",
       hand: "Index and middle fingers raised, like horns.",
-      place: "forearm",
+      art: "nudibranch",
       placeLabel: "On the back of your other hand",
       move: "Slide the hand slowly forward, horns up.",
       consensus: "common",
@@ -573,8 +573,8 @@ const ENTRIES: Entry[] = [
     handSign: {
       name: "Jellyfish",
       hand: "One hand cupped as a dome, palm down.",
-      place: "in-front",
-      placeLabel: "In front of your face",
+      art: "jellyfish",
+      placeLabel: "Above or in front of your face",
       move: "Pulse the dome open and closed while the fingers trail below.",
       consensus: "universal",
     },
@@ -605,4 +605,8 @@ export function dexNumber(n: number): string {
 
 export function photoUrl(id: string): string {
   return `${import.meta.env.BASE_URL}photos/${id}.webp`;
+}
+
+export function signArtUrl(art: string): string {
+  return `${import.meta.env.BASE_URL}signs/${art}.webp`;
 }

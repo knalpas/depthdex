@@ -942,28 +942,31 @@ h1 {
 
 .sign-card {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 28px;
-  padding: 24px;
+  grid-template-columns: minmax(0, 230px) 1fr;
+  gap: 22px;
+  padding: 18px;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
 }
 
-.sign-card__figure {
-  display: grid;
-  place-items: center;
-  padding: 14px;
+.sign-card__art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 12px;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  align-self: start;
+  background: #0e3a47;
+}
+
+.sign-card__body {
+  min-width: 0;
+  align-self: center;
 }
 
 .sign-card__head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -976,20 +979,18 @@ h1 {
 .steps {
   list-style: none;
   padding: 0;
-  margin-top: 16px;
+  margin-top: 14px;
   display: grid;
   gap: 10px;
 }
 
 .steps li {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 12px;
-  align-items: baseline;
+  gap: 1px;
 }
 
 .steps__label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -997,29 +998,26 @@ h1 {
 }
 
 .sign-card__variant {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .sign-card__note {
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--faint);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .sign-card--compact {
+  grid-template-columns: 150px 1fr;
   gap: 18px;
-  padding: 18px;
+  padding: 16px;
   border: 0;
   border-radius: 0;
   background: none;
-}
-
-.sign-card--compact .sign-card__figure {
-  padding: 8px;
 }
 
 .sign-card--compact h3 {
@@ -1027,78 +1025,12 @@ h1 {
 }
 
 .sign-card--compact .steps {
-  margin-top: 10px;
+  margin-top: 8px;
   gap: 6px;
-  font-size: 0.92rem;
-}
-
-.sign-card--compact .steps li {
-  grid-template-columns: 54px 1fr;
-}
-
-/* ---------- Placement diagram ---------- */
-
-.placement__body {
-  fill: none;
-  stroke: #5d8791;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.placement__mask {
-  fill: rgba(79, 209, 197, 0.08);
-}
-
-.placement__arm {
-  fill: none;
-  stroke: var(--sand);
-  stroke-width: 7;
-  stroke-linecap: round;
-  opacity: 0.55;
-}
-
-.placement__zone {
-  fill: rgba(242, 200, 121, 0.1);
-  stroke: var(--sand);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 3;
-}
-
-.placement__arrow {
-  fill: none;
-  stroke: var(--sand);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.placement__dot {
-  fill: var(--sand);
-}
-
-.placement__pulse {
-  fill: none;
-  stroke: var(--sand);
-  stroke-width: 2;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse 1.8s ease-out infinite;
-}
-
-@keyframes pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
+  font-size: 0.9rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .placement__pulse,
   .photo,
   .main {
     animation: none;
@@ -1519,6 +1451,8 @@ h1 {
     font-size: 0.98rem;
   }
 
+
+
   .card__sci {
     font-size: 0.78rem;
   }
@@ -1556,23 +1490,23 @@ h1 {
 
   .sign-card {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 18px;
-  }
-
-  .sign-card__figure {
-    justify-self: stretch;
-  }
-
-  .sign-card--compact {
-    grid-template-columns: auto 1fr;
     gap: 14px;
     padding: 14px;
   }
 
-  .sign-card--compact .steps li {
-    grid-template-columns: 1fr;
-    gap: 0;
+  .sign-card__art {
+    max-width: 320px;
+    justify-self: center;
+  }
+
+  .sign-card--compact {
+    grid-template-columns: 112px 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .sign-card--compact .sign-card__art {
+    align-self: start;
   }
 
   .legend {

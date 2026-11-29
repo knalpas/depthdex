@@ -1,5 +1,5 @@
+import { signArtUrl } from "../data/species";
 import type { HandSign, SignConsensus } from "../types";
-import { SignPlacement } from "./SignPlacement";
 
 const CONSENSUS: Record<SignConsensus, { label: string; note: string }> = {
   universal: { label: "Widely used", note: "Understood by most divers worldwide." },
@@ -11,9 +11,14 @@ export function SignCard({ sign, compact = false }: { sign: HandSign; compact?: 
   const consensus = CONSENSUS[sign.consensus];
   return (
     <div className={`sign-card ${compact ? "sign-card--compact" : ""}`}>
-      <div className="sign-card__figure">
-        <SignPlacement place={sign.place} size={compact ? 96 : 140} />
-      </div>
+      <img
+        className="sign-card__art"
+        src={signArtUrl(sign.art)}
+        alt={`Diver making the ${sign.name.toLowerCase()} hand signal`}
+        loading={compact ? "lazy" : "eager"}
+        width={320}
+        height={320}
+      />
       <div className="sign-card__body">
         <div className="sign-card__head">
           <h3>{sign.name}</h3>
