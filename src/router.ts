@@ -3,8 +3,7 @@ import { getSpecies } from "./data/species";
 import type { DiveAreaId, View } from "./types";
 
 export function parseHash(hash = window.location.hash): View {
-  const raw = hash.replace(/^#/, "") || "/";
-  const [path, qs] = raw.split("?");
+  const path = (hash.replace(/^#/, "") || "/").split("?")[0];
   const parts = path.split("/").filter(Boolean);
 
   if (parts.length === 0) return { name: "home" };
@@ -15,10 +14,9 @@ export function parseHash(hash = window.location.hash): View {
   if (parts[0] === "species" && parts[1] && getSpecies(parts[1])) {
     return { name: "species", id: parts[1] };
   }
+  if (parts[0] === "signs") return { name: "signs" };
   if (parts[0] === "identify") return { name: "identify" };
-  if (parts[0] === "search") {
-    return { name: "search", q: new URLSearchParams(qs ?? "").get("q") ?? "" };
-  }
+  if (parts[0] === "credits") return { name: "credits" };
   return { name: "home" };
 }
 
@@ -32,9 +30,11 @@ export function toHash(view: View): string {
       return `#/areas/${view.id}`;
     case "species":
       return `#/species/${view.id}`;
+    case "signs":
+      return "#/signs";
     case "identify":
       return "#/identify";
-    case "search":
-      return `#/search?q=${encodeURIComponent(view.q)}`;
+    case "credits":
+      return "#/credits";
   }
 }

@@ -15,21 +15,45 @@ export interface DiveArea {
   name: string;
   region: string;
   blurb: string;
-  water: string;
-  accent: string;
+  /** Species whose photo represents the area */
+  cover: string;
 }
+
+/** Where on the body the sign is made, used by the placement diagram. */
+export type SignPlace =
+  | "top-of-head"
+  | "forehead"
+  | "temples"
+  | "mouth"
+  | "chest"
+  | "in-front"
+  | "forearm"
+  | "arms-wide";
+
+/**
+ * How widely the sign is recognised. Fish signals are not standardised by
+ * any training agency, so the guide is explicit about which are near-universal.
+ */
+export type SignConsensus = "universal" | "common" | "regional";
 
 export interface HandSign {
   name: string;
-  howTo: string;
-  /** CSS keyframes variant for the SVG demo */
-  motion: "fin" | "swim" | "wave" | "snap" | "wiggle" | "chomp" | "inflate" | "point";
+  hand: string;
+  place: SignPlace;
+  placeLabel: string;
+  move: string;
+  consensus: SignConsensus;
+  variant?: string;
 }
+
+export type SignFamily = "shark" | "ray" | "turtle" | "cephalopod" | "fish" | "invertebrate" | "mammal";
 
 export interface Species {
   id: string;
+  number: number;
   commonName: string;
   scientificName: string;
+  family: SignFamily;
   areas: DiveAreaId[];
   depthRange: string;
   size: string;
@@ -37,9 +61,6 @@ export interface Species {
   tip: string;
   about: string;
   handSign: HandSign;
-  /** Hue for the silhouette wash */
-  hue: number;
-  silhouette: "shark" | "ray" | "turtle" | "eel" | "reef" | "octopus" | "jelly" | "mammal";
 }
 
 export type View =
@@ -47,5 +68,6 @@ export type View =
   | { name: "areas" }
   | { name: "area"; id: DiveAreaId }
   | { name: "species"; id: string }
+  | { name: "signs" }
   | { name: "identify" }
-  | { name: "search"; q: string };
+  | { name: "credits" };
