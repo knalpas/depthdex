@@ -429,7 +429,7 @@ export const SPECIES: Species[] = [
     danger: "harmless",
     tip: "Never chase. Let them initiate; match calm, parallel swimming.",
     about:
-      "Spinner dolphins in Hawaiʻi, bottlenose in the Med — unforgettable blue-water company.",
+      "Spinner dolphins in Hawaii, bottlenose in the Med — unforgettable blue-water company.",
     handSign: {
       name: "Dolphin swim",
       howTo: "Hold a flat hand vertical and weave it forward in a swimming wave.",
@@ -493,25 +493,6 @@ export const SPECIES: Species[] = [
       motion: "wiggle",
     },
     hue: 30,
-    silhouette: "reef",
-  },
-  {
-    id: "leafy-dragon",
-    commonName: "Leafy Seadragon",
-    scientificName: "Phycodurus eques",
-    areas: ["great-barrier"],
-    depthRange: "4–30 m",
-    size: "20–35 cm",
-    danger: "harmless",
-    tip: "Southern Australian waters are the real home — listed here as a GBR-region rarity to know.",
-    about:
-      "Living seaweed camouflage. Strictly protected; a privilege to observe.",
-    handSign: {
-      name: "Leaf flutter",
-      howTo: "Flutter spread fingers beside your head like leafy appendages, then pinch small.",
-      motion: "wiggle",
-    },
-    hue: 100,
     silhouette: "reef",
   },
   {

@@ -59,7 +59,7 @@ export const AREAS: DiveArea[] = [
   },
   {
     id: "hawaii",
-    name: "Hawaiʻi",
+    name: "Hawaii",
     region: "Central Pacific",
     blurb: "Lava tubes, spinner dolphins, and green turtles grazing on the shallows.",
     water: "#0c4a6e",

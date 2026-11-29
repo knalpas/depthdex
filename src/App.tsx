@@ -1,9 +1,10 @@
-import { useDeferredValue, useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { AREAS, getArea } from "./data/areas";
 import { SPECIES, getSpecies, searchSpecies, speciesInArea } from "./data/species";
+import { Creature } from "./components/Creature";
 import { HandSignDemo } from "./components/HandSignDemo";
-import { Silhouette } from "./components/Silhouette";
 import { useSightings } from "./hooks/useSightings";
+import { parseHash, toHash } from "./router";
 import type { DiveAreaId, Species, View } from "./types";
 import "./App.css";
 
@@ -13,26 +14,65 @@ function dangerLabel(d: Species["danger"]) {
   return "Hazard";
 }
 
+const BACK_KEY = "depthdex-back";
+
 export default function App() {
-  const [view, setView] = useState<View>({ name: "home" });
-  const [query, setQuery] = useState("");
-  const deferredQuery = useDeferredValue(query);
+  const [view, setView] = useState<View>(() => parseHash());
+  const [query, setQuery] = useState(() => {
+    const initial = parseHash();
+    return initial.name === "search" ? initial.q : "";
+  });
   const sightings = useSightings();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [view]);
+    const onHash = () => {
+      const next = parseHash();
+      setView(next);
+      if (next.name === "search") setQuery(next.q);
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
-  const goHome = () => setView({ name: "home" });
-  const goAreas = () => setView({ name: "areas" });
-  const goArea = (id: DiveAreaId) => setView({ name: "area", id });
-  const goSpecies = (id: string) => setView({ name: "species", id });
-  const goIdentify = () => setView({ name: "identify" });
+  const go = (next: View, mode: "push" | "replace" = "push") => {
+    if (next.name !== "species") sessionStorage.removeItem(BACK_KEY);
+    const hash = toHash(next);
+    if (mode === "replace") {
+      history.replaceState(null, "", hash);
+      setView(next);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (window.location.hash !== hash) window.location.hash = hash.slice(1);
+    else setView(next);
+  };
+
+  const goHome = () => go({ name: "home" });
+  const goAreas = () => go({ name: "areas" });
+  const goArea = (id: DiveAreaId) => go({ name: "area", id });
+  const goSpecies = (id: string) => {
+    sessionStorage.setItem(BACK_KEY, window.location.hash || "#/");
+    go({ name: "species", id });
+  };
+  const goIdentify = () => go({ name: "identify" });
+  const goBack = (fallback: View) => {
+    const stored = sessionStorage.getItem(BACK_KEY);
+    if (stored) {
+      sessionStorage.removeItem(BACK_KEY);
+      if (window.location.hash !== stored) window.location.hash = stored.slice(1);
+      else setView(parseHash(stored));
+      return;
+    }
+    go(fallback);
+  };
 
   const onSearch = (value: string) => {
     setQuery(value);
-    if (value.trim()) setView({ name: "search", q: value });
-    else if (view.name === "search") setView({ name: "home" });
+    const trimmed = value.trim();
+    const onSearchPage = window.location.hash.startsWith("#/search");
+    if (trimmed) go({ name: "search", q: trimmed }, onSearchPage ? "replace" : "push");
+    else if (onSearchPage) go({ name: "home" }, "replace");
   };
 
   return (
@@ -88,8 +128,7 @@ export default function App() {
             sightings={sightings}
             onBack={() => {
               const sp = getSpecies(view.id);
-              if (sp?.areas[0]) goArea(sp.areas[0]);
-              else goAreas();
+              goBack(sp?.areas[0] ? { name: "area", id: sp.areas[0] } : { name: "areas" });
             }}
             onArea={goArea}
             onSpecies={goSpecies}
@@ -98,12 +137,12 @@ export default function App() {
         {view.name === "identify" && <IdentifyView />}
         {view.name === "search" && (
           <SearchView
-            q={deferredQuery}
+            q={view.q}
             sightings={sightings}
             onSpecies={goSpecies}
             onClear={() => {
               setQuery("");
-              goHome();
+              go({ name: "home" }, "replace");
             }}
           />
         )}
@@ -143,7 +182,7 @@ function Home({
         <div className="hero__glow" aria-hidden="true" />
         <div className="hero__rays" aria-hidden="true" />
         <div className="hero__copy">
-          <p className="hero__brand">Depthdex</p>
+          <p className="eyebrow">Field guide</p>
           <h1 className="hero__title">Reef life, signed underwater.</h1>
           <p className="hero__lede">
             A diving Pokédex of fish and marine animals — each with the hand signal your buddy needs to see them too.
@@ -160,16 +199,9 @@ function Home({
             Logbook <strong>{sightingCount}</strong> / {total}
           </p>
         </div>
-        <div className="hero__visual" aria-hidden="true">
-          <div className="hero__creature hero__creature--turtle" />
-          <div className="hero__creature hero__creature--ray" />
-          <div className="hero__bubbles">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
+        <div className="hero__visual">
+          <Creature species={SPECIES.find((s) => s.id === "green-turtle")!} className="art--hero" />
+          <Creature species={SPECIES.find((s) => s.id === "manta-ray")!} className="art--hero art--hero-ray" />
         </div>
       </section>
 
@@ -187,7 +219,7 @@ function Home({
               style={{ animationDelay: `${0.08 * i}s` }}
               onClick={() => onSpecies(sp.id)}
             >
-              <Silhouette species={sp} />
+              <Creature species={sp} />
               <div className="feature-card__body">
                 <h3>{sp.commonName}</h3>
                 <p>{sp.handSign.name}</p>
@@ -321,7 +353,7 @@ function SpeciesTile({
       style={{ animationDelay: `${0.04 * delay}s` }}
       onClick={onClick}
     >
-      <Silhouette species={species} />
+      <Creature species={species} />
       <div className="species-tile__body">
         <div className="species-tile__top">
           <h3>{species.commonName}</h3>
@@ -362,7 +394,7 @@ function SpeciesDetail({
       </button>
       <div className="detail">
         <div className="detail__visual">
-          <Silhouette species={sp} className="silhouette--hero" />
+          <Creature species={sp} className="art--hero" />
           <button
             type="button"
             className={`btn ${logged ? "btn--logged" : "btn--primary"} detail__log`}
@@ -412,7 +444,7 @@ function SpeciesDetail({
       <div className="sign-panel">
         <div className="section__head">
           <h2>Diving hand sign</h2>
-          <p>Show this to your buddy before you both look.</p>
+          <p>Common buddy signal. Show it, then point at the animal. Local guides sometimes use a slight variation.</p>
         </div>
         <HandSignDemo sign={sp.handSign} large />
       </div>
@@ -440,7 +472,6 @@ function SpeciesDetail({
 
 function IdentifyView() {
   const [preview, setPreview] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "scanning" | "soon">("idle");
 
   const onFile = (file: File | undefined) => {
     if (!file || !file.type.startsWith("image/")) return;
@@ -449,15 +480,13 @@ function IdentifyView() {
       if (prev) URL.revokeObjectURL(prev);
       return url;
     });
-    setStatus("scanning");
-    window.setTimeout(() => setStatus("soon"), 1400);
   };
 
   return (
     <section className="section page-enter identify">
-      <div className="section__head">
+        <div className="section__head">
         <h2>Picture recognition</h2>
-        <p>Drop a dive photo — model training is next. The UI is ready for it.</p>
+        <p>Photo matching is not built yet. You can preview a shot here; identification still happens in Areas and Search.</p>
       </div>
       <div className="identify__panel">
         <label className="identify__drop">
@@ -473,18 +502,15 @@ function IdentifyView() {
             <div className="identify__placeholder">
               <span className="identify__icon" aria-hidden="true" />
               <strong>Add a fish photo</strong>
-              <span>Camera or gallery — recognition ships in a later update.</span>
+              <span>A preview only. Nothing is uploaded or identified.</span>
             </div>
           )}
         </label>
         <div className="identify__status" aria-live="polite">
-          {status === "idle" && <p>No photo yet. Your logbook still works offline from Areas.</p>}
-          {status === "scanning" && <p className="identify__pulse">Scanning fins and patterns…</p>}
-          {status === "soon" && (
-            <p>
-              <strong>Coming up next.</strong> Depthdex will match silhouettes and colour patterns to species
-              entries. For now, browse by area or search by name.
-            </p>
+          {preview ? (
+            <p>Preview only. Match it yourself from the species list until recognition is added.</p>
+          ) : (
+            <p>No photo yet. Browse by area, or search a name or hand-sign.</p>
           )}
         </div>
       </div>

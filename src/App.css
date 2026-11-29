@@ -115,12 +115,11 @@ main {
 
 .hero {
   position: relative;
-  min-height: min(92vh, 820px);
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: 1.5rem;
-  align-items: end;
-  padding: clamp(2rem, 6vh, 4rem) 0 clamp(2.5rem, 5vh, 3.5rem);
+  align-items: start;
+  padding: clamp(1.5rem, 4vh, 2.5rem) 0 2rem;
   overflow: hidden;
 }
 
@@ -157,7 +156,7 @@ main {
   position: relative;
   z-index: 1;
   max-width: 36rem;
-  padding-bottom: 1rem;
+  padding-top: 1.25rem;
 }
 
 .hero__brand {
@@ -208,56 +207,13 @@ main {
 }
 
 .hero__visual {
-  position: relative;
-  min-height: 280px;
-  border-radius: 0;
-  overflow: hidden;
+  display: grid;
+  gap: 0.85rem;
 }
 
-.hero__creature {
-  position: absolute;
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
-  opacity: 0.9;
+.hero__title {
+  margin-top: 0.35rem;
 }
-
-.hero__creature--turtle {
-  width: min(72%, 340px);
-  aspect-ratio: 1.5;
-  right: 8%;
-  top: 18%;
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(94, 234, 212, 0.35), transparent 65%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'%3E%3Cellipse cx='120' cy='84' rx='52' ry='36' fill='%232ec4b6'/%3E%3Cellipse cx='172' cy='76' rx='20' ry='15' fill='%237ee8d8'/%3E%3Cpath d='M78 64c-20-12-38-8-46-2 8 14 20 20 38 22zM78 106c-18 10-34 6-42 0 10-12 20-16 40-14zM162 58c16-18 34-20 44-12-6 16-16 24-36 26zM160 108c14 16 32 18 44 8-10-14-20-20-40-18z' fill='%232ec4b6'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-  animation: floaty 7s ease-in-out infinite;
-}
-
-.hero__creature--ray {
-  width: min(88%, 420px);
-  aspect-ratio: 2;
-  left: -4%;
-  bottom: 8%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 140'%3E%3Cpath d='M140 28c52 10 100 36 122 58-38 10-78 14-122 14S56 96 18 86C42 60 90 34 140 28z' fill='%230e7490' opacity='.85'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  animation: floaty 9s ease-in-out infinite reverse;
-  opacity: 0.75;
-}
-
-.hero__bubbles i {
-  position: absolute;
-  bottom: -10%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid rgba(126, 232, 216, 0.45);
-  animation: bubbles 8s linear infinite;
-}
-
-.hero__bubbles i:nth-child(1) { left: 12%; animation-duration: 7s; }
-.hero__bubbles i:nth-child(2) { left: 28%; width: 7px; height: 7px; animation-duration: 9s; animation-delay: 1s; }
-.hero__bubbles i:nth-child(3) { left: 48%; animation-duration: 6.5s; animation-delay: 2s; }
-.hero__bubbles i:nth-child(4) { left: 66%; width: 12px; height: 12px; animation-duration: 10s; animation-delay: 0.5s; }
-.hero__bubbles i:nth-child(5) { left: 82%; animation-duration: 8.5s; animation-delay: 1.6s; }
 
 .btn {
   border: 0;
@@ -329,7 +285,23 @@ main {
   font: inherit;
   cursor: pointer;
   border: 0;
+}
+
+.feature-card,
+.species-tile {
+  background: rgba(3, 22, 30, 0.72);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(126, 232, 216, 0.16);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.area-panel {
   background: transparent;
+  display: flex;
+  height: 100%;
 }
 
 .feature-card {
@@ -338,7 +310,7 @@ main {
 
 .feature-card__body,
 .species-tile__body {
-  padding: 0.85rem 0.15rem 0.25rem;
+  padding: 0.9rem 1rem 1.05rem;
 }
 
 .feature-card h3,
@@ -400,6 +372,7 @@ main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  align-items: stretch;
 }
 
 .area-panel {
@@ -498,8 +471,8 @@ main {
   animation: rise 0.65s ease both;
 }
 
-.species-tile.is-logged .silhouette {
-  box-shadow: inset 0 0 0 1px rgba(46, 196, 182, 0.55);
+.species-tile.is-logged {
+  box-shadow: inset 0 0 0 1px rgba(46, 196, 182, 0.7);
 }
 
 .species-tile__top {
@@ -549,38 +522,23 @@ main {
   color: #7ee8d8;
 }
 
-.silhouette {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.1rem;
-  aspect-ratio: 1.7;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+.art {
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(126, 232, 216, 0.16), transparent 55%),
+    linear-gradient(180deg, #0d4454 0%, #072833 100%);
+  aspect-ratio: 16 / 10;
 }
 
-.silhouette--hero {
-  aspect-ratio: 1.35;
-  border-radius: 1.35rem;
+.art--hero {
+  border-radius: 1.2rem;
+  box-shadow: inset 0 0 0 1px rgba(126, 232, 216, 0.16);
 }
 
-.silhouette__svg {
+.art__svg {
   width: 100%;
   height: 100%;
-  padding: 8% 6%;
+  display: block;
 }
-
-.silhouette__bubbles span {
-  position: absolute;
-  bottom: 8%;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  animation: bubbles 6s linear infinite;
-}
-
-.silhouette__bubbles span:nth-child(1) { left: 18%; }
-.silhouette__bubbles span:nth-child(2) { left: 46%; animation-delay: 1.2s; width: 5px; height: 5px; }
-.silhouette__bubbles span:nth-child(3) { left: 72%; animation-delay: 2.1s; }
 
 .detail {
   display: grid;
@@ -685,60 +643,10 @@ main {
   color: rgba(232, 247, 244, 0.78);
 }
 
-.hand-sign[data-motion="fin"] .hs-fin-blade {
-  transform-origin: 0px 18px;
-  animation: fin-bob 2.2s ease-in-out infinite;
-}
-
-.hand-sign[data-motion="swim"] .hs-swim {
+.hand-sign .hs-move {
+  transform-box: fill-box;
   transform-origin: center;
-  animation: swim-bob 2.4s ease-in-out infinite;
-}
-
-.hand-sign[data-motion="swim"] .hs-flipper-l,
-.hand-sign[data-motion="swim"] .hs-flipper-r {
-  transform-origin: center;
-  animation: flipper 2.4s ease-in-out infinite;
-}
-
-.hand-sign[data-motion="swim"] .hs-flipper-r {
-  animation-delay: -1.2s;
-}
-
-.hand-sign[data-motion="wave"] .hs-wing-l,
-.hand-sign[data-motion="wave"] .hs-wing-r {
-  transform-origin: left center;
-  animation: wing-wave 2.6s ease-in-out infinite;
-}
-
-.hand-sign[data-motion="wave"] .hs-wing-r {
-  transform-origin: right center;
-  animation-delay: -1.3s;
-}
-
-.hand-sign[data-motion="snap"] .hs-claws {
-  transform-origin: center bottom;
-  animation: claw-snap 1.4s ease-in-out infinite;
-}
-
-.hand-sign[data-motion="wiggle"] .hs-tentacles {
-  transform-origin: center top;
-  animation: tentacle 1.8s ease-in-out infinite;
-}
-
-.hand-sign[data-motion="chomp"] .hs-jaw {
-  transform-origin: center;
-  animation: chomp 1.6s ease-in-out infinite;
-}
-
-.hand-sign[data-motion="inflate"] .hs-balloon {
-  transform-origin: center;
-  animation: inflate 2s ease-in-out infinite;
-}
-
-.hand-sign[data-motion="point"] .hs-finger {
-  transform-origin: bottom center;
-  animation: point-bob 1.8s ease-in-out infinite;
+  animation: swim-bob 2.6s ease-in-out infinite;
 }
 
 .identify__panel {
@@ -1016,7 +924,6 @@ main {
   }
 
   .hero__visual {
-    min-height: 240px;
     order: -1;
   }
 
